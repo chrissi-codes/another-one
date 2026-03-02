@@ -1,0 +1,61 @@
+\chapter{Anhang 3: Code Snippets} % mit schnee absprechen ob farbe ok
+\label{ap:code}
+%[TODO zeilen; andere funktionen]
+Hauptdetektion:
+\begin{verbatim}
+func CoreDetection(
+    last_speed float32, 
+    speed_diff float32, 
+    alt_diff float32,  
+    altData []float32, 
+    heading []float32, 
+    posData []Coordinates, 
+    sqk string
+) bool {
+     var landed int = 0
+
+(1)  if last_speed <= 38 { landed += 25 }
+(2)  if last_speed < 20 { landed += 65 }
+
+(3)  if speed_diff <= 2 { landed += 15 }
+(4)  if alt_diff <= 0 { landed += 5 }
+
+(5)  if ProbSinking(altData, 0.7) { landed += 15 }
+(6)  if ProbSinking(altData, 0.8) { landed += 25 }
+(7)  if ProbSinking(altData, 0.9) { landed += 20 }
+        
+(8)  if sqk == "7000" { landed -= 50 } 
+(9)  if sqk == "0020" { landed += 30 }
+
+(10) if CountHeadingChange(heading, 180) > 50 { landed -= 65 }
+(11) if CountHeadingChange(heading, 45) > 1 { landed += 45 }
+
+(12) if CircleRoute(posData) { landed += 5 }
+
+(13) if (DollarOneRoute(posData, 0)) > 40 { landed += 25 }
+(14) if (DollarOneRoute(posData, 1)) > 40 { landed += 15 }
+(15) if (DollarOneRoute(posData, 2)) > 40 { landed += 15 }
+
+(16) if len(ChangeDetection(aData)) > 1 { landed -= 10 }
+
+return landed > 115
+}
+\end{verbatim}
+\newpage
+Oben verwendete ProbSinking Funktion - Ansatz von \cite{wenzelHausarbeit}:
+\begin{verbatim}
+func ProbSinking(
+    altData []float32, 
+    prob float32
+) bool 
+{
+	var sinking int
+    
+	for index, wert := range altData {
+		if index != len(altData)-1 {
+			if wert >= altData[index+1] { sinking++ }
+		}
+	}
+	return float32(sinking)/float32(len(altData)) > prob
+}
+\end{verbatim}

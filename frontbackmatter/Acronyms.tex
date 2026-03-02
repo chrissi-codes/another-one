@@ -1,0 +1,63 @@
+%*******************************************************
+% Acronyms
+%*******************************************************
+\automark[section]{chapter}
+\renewcommand{\chaptermark}[1]{\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace\spacedlowsmallcaps{#1}}}
+\refstepcounter{dummy}
+%\pdfbookmark[0]{Abk\"{u}rzungsverzeichnis}{abkuerzungsverzeichnis}
+\markboth{\spacedlowsmallcaps{Abk\"{u}rzungsverzeichnis}}{\spacedlowsmallcaps{Abk\"{u}rzungsverzeichnis}}
+\addtocontents{toc}{\protect\vspace{\beforebibskip}}%
+\addcontentsline{toc}{chapter}{\tocEntry{Abk\"{u}rzungsverzeichnis}}%
+\chapter*{Abk\"{u}rzungsverzeichnis}
+
+\begin{acronym}[]
+\acro{AL}{Außenlandung}
+\acro{KAL}{keine Außenlandung}
+
+%Sonstige:
+\acro{CHX}{Christopher}
+\acro{CPA}{Change Point Algorithm}
+\acro{D1}{Dollar One Gesturizer}
+\acro{DFS}{Deutsche Flugsicherung GmbH}
+\acro{DTW}{Dynamic Time Warping}
+\acro{FIS}{Flight Information Service}
+\acro{GRANDMA}{Gesture Recognizes Automated in a Novel Direct Manipulation Architecture}
+\acro{KI}{Künstliche Intelligenz}
+\acro{KKH}{Krankenhaus}
+\acro{ML}{Machine Learning}
+\acro{MSE}{Mean Squared Error}
+\acro{RANSAC}{Random Sample Consensus}
+\acro{VFR}{Visual Flight Rules (dt. Sichtflugregeln)}
+
+
+%Datenattribute:
+\acro{AGL}{Above Ground Level}
+\acro{ATD}{Altitude Dataformat}
+\acro{CAT}{Category}
+\acro{FID}{Flight ID}
+\acro{FLX}{Flight Index}
+\acro{HDG}{Heading}
+\acro{ICAO}{International Civil Aviation Organization}
+\acro{ICX}{ICAO Hex Code}
+\acro{IMS}{Image Status}
+\acro{LAT}{Latitude}
+\acro{LON}{Longitude}
+\acro{MSL}{Mean Sea Level}
+\acro{NNS}{Nanoseconds}
+\acro{RNS}{Receive Nanoseconds}
+\acro{RUT}{Receive Nano Seconds}
+\acro{SAP}{Standard Altitude Pressure}
+\acro{SPD}{Speed}
+\acro{SQK}{Squawk-Code}
+\acro{SRC}{Source}
+\acro{TOP}{Top of Descend}
+\acro{TYP}{Type}
+\acro{UID}{Unique Identifikationsnummer}
+\acro{USN}{Unique Sensor Number}
+\acro{UTI}{Unix Time Index}
+\acro{VRT}{Vertical Rate}
+\acro{WGS}{World Geodetic System}
+\end{acronym}
+
+\cleardoublepage

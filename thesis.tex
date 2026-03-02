@@ -1,0 +1,136 @@
+%*************************************************************************
+% A Classic Thesis Style
+% An Homage to The Elements of Typographic Style
+%
+% Copyright (C) 2017 André Miede and Ivo Pletikosić
+%
+% If you like the style then I would appreciate a postcard. My address
+% can be found in the file ClassicThesis.pdf. A collection of the
+% postcards I received so far is available online at
+% http://postcards.miede.de
+%
+% License:
+% This program is free software; you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation; either version 2 of the License, or
+% (at your option) any later version.
+%
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with this program; see the file COPYING.  If not, write to
+% the Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+% Boston, MA 02111-1307, USA.
+%
+% PLEASE SEE ALSO THE AUTHORS' NOTE REGARDING THIS LICENSE
+% IN THE DOCUMENTATION (ClassicThesis.pdf --> Chapter 1 / Chapter01.tex)
+%*************************************************************************
+\RequirePackage{silence} % :-\
+    \WarningFilter{scrreprt}{Usage of package `titlesec'}
+    %\WarningFilter{scrreprt}{Activating an ugly workaround}
+    \WarningFilter{titlesec}{Non standard sectioning command detected}
+\documentclass[ openright,titlepage,numbers=noenddot,headinclude,%twoside, %1headlines,% letterpaper a4paper
+                footinclude=true,cleardoublepage=empty,abstractoff, % <--- obsolete, remove (todo)
+                BCOR=5mm,DIV=12,paper=a4,fontsize=11pt,%11pt,a4paper,%
+                ngerman,american,%lockflag%
+                ]{scrreprt}
+
+%*************************************************************************
+% Note: Make all your adjustments in here
+%*************************************************************************
+\input{hdathesis-config}
+\input{classicthesis-config}
+
+\newcommand{\gquote}[1]{\glqq #1\grqq}
+
+%*************************************************************************
+% Bibliographies
+%*************************************************************************
+\addbibresource{bibliography.bib}
+
+%*************************************************************************
+% Hyphenation
+%*************************************************************************
+%\hyphenation{put special hyphenation here}
+
+%*************************************************************************
+% GO!GO!GO! MOVE IT!
+%*************************************************************************
+%\setlength{\oddsidemargin}{1.0cm}
+%\setlength{\evensidemargin}{-0.1cm}
+\begin{document}
+\frenchspacing
+\raggedbottom
+\selectlanguage{ngerman} % ngerman, american
+%\renewcommand*{\bibname}{new name}
+%\setbibpreamble{}
+\pagenumbering{roman}
+\pagestyle{plain}
+%*************************************************************************
+% Frontmatter
+%*************************************************************************
+%\include{frontbackmatter/Empty}
+\include{frontbackmatter/Titlepage}
+\include{frontbackmatter/Titleback}
+%\cleardoublepage\include{frontbackmatter/Dedication}
+%\cleardoublepage\include{frontbackmatter/Foreword}
+\cleardoublepage\include{frontbackmatter/Declaration}
+%\cleardoublepage\include{frontbackmatter/BlockingNotice}
+\cleardoublepage\include{frontbackmatter/AbstractDE}
+\cleardoublepage\include{frontbackmatter/AbstractEN}
+%\cleardoublepage\include{frontbackmatter/Publications}
+%\cleardoublepage\include{frontbackmatter/Acknowledgments}
+\cleardoublepage\include{frontbackmatter/Contents}
+%\cleardoublepage\include{frontbackmatter/Figures}
+%\cleardoublepage\include{frontbackmatter/Tables}
+%\cleardoublepage\include{frontbackmatter/Listings}
+%*************************************************************************
+% Mainmatter
+%*************************************************************************
+\cleardoublepage
+\pagestyle{scrheadings}
+% Alwas use \cleardoublepage before \part{...}.
+\cleardoublepage
+\part{Thesis}\label{pt:thesis}
+\pagenumbering{arabic}
+%\include{chapters/01intro}
+%\include{chapters/02theoreticals}
+%\include{chapters/03analization}
+%\include{chapters/04conception}
+%\include{chapters/05evaluation}
+%\include{chapters/06conclusion}
+\include{chapters/chapter01}  %mindestens 2-5 Seiten
+\include{chapters/chapter02}  %mindestens 5-11 Seiten
+\include{chapters/chapter03}  %mindestens 15-18 Seiten
+\include{chapters/chapter04}  %mindestens 25 Seiten
+\include{chapters/chapter05}  %mindestens 27-28 Seiten
+\include{chapters/chapter06}  %mindestens 30 Seiten
+
+%*************************************************************************
+% Backmatter
+%*************************************************************************
+\appendix
+\renewcommand{\thechapter}{\alph{chapter}}
+\cleardoublepage
+\part{Appendix}
+%\include{chapters/appendix.tex}
+%\include{chapters/examples/appendix02}
+\include{chapters/appendix/interview}
+\include{chapters/appendix/datendaten}
+\include{chapters/appendix/codesnippets}
+\include{chapters/appendix/auswertung}
+\include{chapters/appendix/kepler}
+%*************************************************************************
+% Other Stuff in the Back
+%*************************************************************************
+\cleardoublepage\include{frontbackmatter/Acronyms}
+\cleardoublepage\include{frontbackmatter/Bibliography}
+\cleardoublepage\include{frontbackmatter/Bildquellen}
+%*************************************************************************
+% Game Over: Restore, Restart, or Quit?
+%*************************************************************************
+\end{document}
+%*************************************************************************

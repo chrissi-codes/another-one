@@ -1,0 +1,50 @@
+\chapter{Theoretische Grundlagen} 
+\label{ch:theory}
+In diesem Kapitel werden zentrale Begriffe und Prinzipien, die im weiteren Verlauf der Arbeit wiederkehrend verwendet werden, erläutert oder definiert. Darüber hinaus werden die angewandte Methodik und die zugrunde liegenden Algorithmen beschrieben.
+
+\section{Begriffsdefinitionen}
+\label{se:terms}
+\subsection{Drehflügler}
+\label{su:rotary}
+%offizielle Definitionen EASE/ICAO?
+
+Als Drehflügler, oder in der Arbeit von Rudolf Voit-Nitschmann und Thomas Keilig als \textquote{Drehflügelflugzeug}, werden Luftfahrzeuge beschrieben, welche \textquote{schwerer als Luft sind und rotierende Auftriebsflächen besitzen}\cite[S.1137]{voitNitschmannLuftfahrzeuge2020}.  Dazu zählen namhaft Hubschrauber, Flugschrauber sowie Tragschrauber, welche sich hinsichtlich der Erzeugung von Auf- und Vortrieb unterscheiden \cite{voitNitschmannLuftfahrzeuge2020}. Im Rahmen dieser Arbeit wird der Begriff ausschließlich für bemannte Drehflügler verwendet. 
+
+Im Gegensatz zu Starrflüglern mit festen Trageflächen, wie Flugzeugen, unterscheidet sich ihr Flugverhalten signifikant. Da der Auftrieb durch rotierende Tragflächen erzeugt wird, ist zum Starten beziehungsweise zum Erzeugen von Auftrieb keine Vorwärtsgeschwindigkeit erforderlich \cite[S. 62]{klussmann2007lexikon}. Drehflügler können im Schwebeflug verharren, wodurch die Flugrichtung kann problemlos auf der Stelle verändert werden kann \cite{voitNitschmannLuftfahrzeuge2020}. Aufgrund des geringen Landestreckenbedarfs, erfordert der Landeanflug keine befestigte Landebahn. Darüber hinaus weisen Drehflügler in der Regel kompaktere Abmessungen auf, was den Einsatz in beengten oder schwer zugänglichen Gebieten ermöglicht.
+
+Drehflügler finden neben privaten Flügen in zahlreichen kommerziellen Einsatzbereichen Anwendung. Eine Übersicht dieser Einsatzgebiete findet sich in \cite{hubschrauberverbandEinsatzgebiete}.
+Zu den primär touristischen Einsatzformen zählen Rundflüge,  Film- und Fotoflüge oder Fallschirmsprünge, bei denen der Unterhaltungsaspekt im Vordergrund steht. Diese Art von Flügen erfüllt keine funktionale Aufgabe.
+
+Wirtschaftlich motivierte Einsätze umfassen unter anderem Verkehrserfassungen, Natur- und Forstpflege, Holztransporte, militärische Übungen sowie Berichterstattungen über öffentlichen Veranstaltungen, da sie einen relevanten wirtschaftlichen Zweck erfüllen, jedoch keine unmittelbare zeitliche Dringlichkeit aufweisen.
+
+Suchflüge, Brandbekämpfungsmissionen und medizinische Rettungseinsätze zählen zu den Notfalloperationen. Sie sind durch einen relevanten Nutzen für die Allgemeinheit und eine meist geringe zeitliche Toleranz gekennzeichnet.
+
+[TODO wissenschaftlicher formulieren ]
+\subsection{Außenlandung} %wertigkeiten "wie aussagekräftig ist kriterium?"
+\label{su:external}
+Im Luftverkehrsgesetz (LuftVG) § 25  werden \acl{AL} erklärt. Eine \acl{AL} umfasst alle nicht regulären Landungen \cite{luftVG25}.  Je nach Anwender unterscheidet sich die Definition etwas. Für einen Rettungspiloten ist eine \ac{AL} beispielsweise einfach ein alltägliches Werkzeug, welches ohne größeres Zögern verwendet wird [\hyperref[ap:interview]{Anhang 1}].
+
+In meinem Fall interessieren mich nicht alle \ac{AL}. Flüge welche in der Nacht stattfinden werden nicht betrachtet, da dort nur in seltenen Fällen eine \ac{AL} stattfindet und meistens ohnehin keine Drohnen unterwegs sind. Auch Landungen in der unmittelbaren Nähe zu Helipads (4,5km) stattfinden werden in dieser Arbeit außen vor gelassen, da diese einer \ac{AL} in jedem Fall vorgezogen werden und in dessen Nähe im Normalfall ebenso keine Drohnen fliegen oder diese wenigstens mit Drehflüglern rechnen sollten.
+Auch Flüge die mitten im Flug abbrechen sollen nicht als \ac{AL} erkannt werden.
+
+Diese Arbeit fokussiert sich auf spontane \ac{AL} mit kurzer Verweilzeit auf dem Boden bei welcher das Signal meist verloren wird.  Diese relevanten \ac{AL} entstehen meistens durch Rettungseinsätze. 
+Rettungseinsätze haben die Eigenschaft, dass sie an einem Punkt von der Karte verschwinden und an dem selben Punkt in der Regel nach maximal zwei Stunden auftauchen. Meistens auch schon wesentlich kürzer, da oft nur ein Arzt abgesetzt werden muss [\hyperref[ap:interview]{Anhang 1}].
+
+\section{Vorgehensweise}
+\label{su:methods}
+Es wurden zuerst die Daten von dem gesamten ersten November 2025 gesammelt.  Da das Tool für Deutschland ausgelegt werden soll wurden nur die Daten innerhalb von Deutschland angeschaut. Hierbei wurde vor allem ein Blick auf den Squawk-Code geworfen,  um diese vorzusortieren.  Flüge welche nur 20 oder weniger Datenpunkten beinhalten wurden ebenso ausgeblendet, da dort definitiv keine aussagekräftige Entscheidung getroffen werden kann.
+
+Dann wurden alle Daten in \acf{AL} und \acf{KAL} aufgeteilt.  Hierfür wurden einerseits Hardfacts wie Start und Endhöhe sowie Geschwindigkeit betrachtet aber überwiegend die Routen die von den Drehflüglern zurückgelegt wurden. 
+
+Damit das bestehende Tool mit den neuen Daten getestet werden kann, muss das Format zuerst etwas angepasst werden. Dafür wurden entsprechende Skripte verwendet.
+
+Dann wurden die verschiedenen Algorithmen zuerst einzeln ausgeführt.  Hierfür wurden alle vorhandenen Daten verwendet.  Durch diese Tests werden die Parameter der einzelnen Algorithmen angepasst.
+
+Daraufhin in allen Möglichen Kombinationen und in verschiedenen Gewichtungen getestet.  Hier werden die Parameter des gesamten Algorithmus aktualisiert. 
+
+Am Ende wird der Algorithmus mit allen vorhandenen Daten erneut ausgeführt und getestet.  
+
+Diese Arbeit stellt den Entwurf eines eigenen Algorithmus auf.  Das ist sinnvoll, da keine Literatur gibt, die sich mit dem selben Problem beschäftigt. Außerdem können so verschiedene Ansätze kombiniert und angepasst werden.Sobald man einen anderen Algorithmus aufbauen will kann man die jeweils relevanten Funktionen einfach recyclen.
+
+Die Datensammlung beziehungsweise die Erweiterung des Datensatzes findet durch bereits aufgezeichnete Live-Daten statt,  dies ist notwendig, da es niemanden gibt, der diese Daten zuverlässig, regelmäßig und kategorisiert zur Verfügung hat. Die verwendeten Daten bestehen aus einem eintägigen Ausschnitt aus dem Live-Verkehr, da dieser alle alltäglichen Situationen auffangen sollte und in diesem Umfang umfassender, realistischer und schlichtweg besser als generierte Daten sind. Zumal eine Generierung vermutlich ebenso zeitintensiver gewesen wäre.
+Diese werden anhand von Informationen aus einem Experteninterview sowie Literaturrecherche kategorisiert, damit das Kategorisieren so realitätsnah und aktuell wie möglich ist. Es gibt einen direkten lokalen Bezug.

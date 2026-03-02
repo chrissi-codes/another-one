@@ -1,0 +1,43 @@
+\chapter{Bewertung}
+\label{ch:evaluation}
+In diesem Kapitel wird die Umsetzung bewertet. Hierbei wird auch auf die verschiedenen Aspekte des Algorithmus eingegangen und wieso meine Auswahl gut oder eben nicht war.
+
+Im ersten Schritt, also noch vor der Konzipierung des Algorithmus, wurde eine eigene Datenlage geschaffen. Diese war definitiv sehr relevant für das weitere Vorgehen. Die Auswahl ist gut begründet und die Anzahl übersteigt die ursprüngliche Datenmenge. Die Verteilung dieser war ebenso ausgeglichen.
+
+Für die Erstellung eines Algorithmus wurde Bezug auf die vorherige Variante genommen. Viele Funktionen wurden umstrukturiert und weiterhin verwendet. 
+
+Das Hauptziel war die Erstellung eines Algorithmus, welcher die Daten zuverlässiger zuordnet als zuvor. Aufgrund der verschiedenen Testdaten ist dieser Vergleich nur schwer durchzuführen. Grundsätzlich kann man jedoch sicher feststellen, dass es zu einer Verbesserung im Algorithmus kam. Je nach verwendeten Daten gab es allerdings abweichende Ergebnisse.
+
+Ein weiteres Ziel war ein flexibler Algorithmus mit anpassbaren Parametern. Durch diese kann der Nutzer die Relevanz der einzelnen Fehlertypen, ohne großen Aufwand, selbst festlegen.
+
+Die zuverlässigste Methode ist die Gewichtung der verschiedenen Kriterien. Auch die angepassten Funktionen aus dem zuvor gehenden Algorithmus sowie die Kreiserkennung haben einen wichtigen Teil erfüllt.
+Auch wenn es zwischen den einzelnen Funktionen große Überschneidungen gibt, konnten die Ergebnisse mit stetiger Zuverlässigkeit festgelegt werden.
+Durch die schlussendliche Verbesserung und die hohe Anpassbarkeit kann der Versuch als Erfolg gesehen werden.
+
+[Welche Änderungen haben welche Auswirkungen auf den Algorithmus]
+[Andere Überlegungen die ich verworfen habe]
+
+Ein Training dieses Algorithmus mittels Machine Learning ist ebenso denkbar, benötigt jedoch Zeit, welche diese Arbeit bis zur Abgabe nicht hat. Dadurch wurden die Parameter per Hand angepasst.
+
+Da die Kategorisierung der Daten, ebenso wie die Funktionsweise des Algorithmus, auf den selben Ansätzen und Ideen beruht, kann man sich herleiten, dass die Ergebnisse mit den Vermutungen zu einem Punkt übereinstimmen.
+Andererseits waren die Tests mit den ursprünglichen Daten ebenso erfolgreich, demnach waren die Überlegungen definitiv gut begründet.
+
+Dies kommt durch die Überschneidungen zwischen den verschiedenen Eigenschaften zu Stande. Dadurch sind die Ergebnisse oft auch ziemlich eindeutig. 
+
+was hat gut funktioniert? was schlecht?
+forschungsfrage beantworten?
+graphen (verschiedene thresholds auf AL/KAL in zwei farben in einem diagramm) / bilder
+konkrete zahlen aus algorithmus !!
+
+Zwischen den Werten von 80 bis 180 wurde eine grundsätzlichliche Verbesserung erreicht. Die Ausgeglichensten und somit besten ergebnisse bestehen bei einem Threshold von 130.
+
+Die Hypothese "Das Betrachten von Mustern in den Koordinaten von Drehflüglern verbessert die Genauigkeit der Erkennung von \ac{AL}" kann Bestätigt werden.  Durch die Integration von des \ac{D1} konnten mehr \ac{AL} richtig als \ac{AL} erkannt werden. Die falsche Erkennung von \ac{KAL} als \ac{AL} wurde nicht signifikant erhöht.
+
+\section{Limitationen und Grenzen}
+Die vorherige Strecke kann leider nicht betrachtet werden, da bei den meisten Flügen nicht alle Datenpunkte zur Verfügung stehen.
+
+Da die Daten teilweise aus verschiedenen Quellen stammen sind auch die jeweilige Flughöhen nicht immer im selben Format gegeben. Dies erschwert natürlich die Arbeit mit den Daten. Um diese Unregelmäßgkeiten auszugleichen wurde die am meisten vorhandene Höhenart bestimmt. Alle anderen Daten werden ignoriert. Bei Lücken zwischen zwei Datenpunkten wird einfach der Durchschnittswert des Vorgängers sowie Nachfolgers verwendet.
+Außerdem kann man je nach  Höhenart jeweils andere Tricks anwenden. Bei einer Höhenangabe in \ac{AGL} kann man beispielsweise direkt erkennen sobald ein Drehflügler auf dem Boden ist.
+
+\section{Deployment}%TODO: weiter ausformulieren
+Die Integration des Algorithmus an Trax und somit den Live-Verkehr, wurde bereits im Rahmen des Vorgängerprojektes umgesetzt. Dieses sollte jedoch auch nochmal mit dem neusten Algorithmus im Live-Verkehr getestet werden, da die Testdaten bereits alle verfügbar sind und nicht erst über die Zeit eintreffen.

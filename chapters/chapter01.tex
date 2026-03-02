@@ -1,0 +1,36 @@
+\chapter{Einleitung}
+\label{ch:intro}
+
+\section{Motivation} 
+\label{se:motivation}
+Im deutschen Luftraum verkehren eine Vielzahl unterschiedlicher Luftfahrzeugtypen. Nach [\cite[S.153]{klussmann2007lexikon} besteht bis zu einer Höhe von 2500 Fuß über dem Grund (762m) tagsüber keine Flugsicherungspflicht, ausgenommen in der Nähe von kontrollierten Flugplätzen. Der überwiegende Teil der sich dort befindenden Luftfahrzeuge wird nach \ac{VFR} betrieben \cite[S. 264]{klussmann2007lexikon}. Zur Vermeidung von Luftfahrtkonflikten und zur präventiven Flugplanung stehen verschiedene Unterstützungssysteme zur Verfügung, die eine verbesserte Routenplanung und die Vermeidung potentieller Kollisionen ermöglichen. Das von der Droniq entwickelte System \enquote{TraX}, stellt Personen die Drohnen steuern eine gegenwärtige Luftverkehrslage zur Verfügung, um eine sichere Integration in den unkontrollierten Luftverkehr zu ermöglichen. Dadurch können Positionen anderer Drehflügler erkannt und potentielle Kollisionen vermieden werden. 
+Allerdings treten regelmäßig Situationen auf, beispielsweise während eines Rettungseinsatzes, in denen Drehflügler, aufgrund einer zeitlichen und räumlichen Einschränkungen, nicht über die Möglichkeit einer Landung auf einem gekennzeichneten Landeplatz verfügen. In solchen Fällen führt die Person die den Helikopter fliegt eine \ac{AL} am jeweiligen Einsatzort durch und verbleibt dort für die Dauer des Einsatzes. Nach Abschluss des Einsatzes startet der Drehflügler erneut. Während des Bodenaufenthaltes sendet der Drehflügler keine Signale an die Radaranlagen. Dadurch werden diese mit der Landung nicht mehr angezeigt und erscheinen erst circa eine Minute nach dem Außenstart wieder auf der Karte auf [\hyperref[ap:interview]{Anhang 1; Frage 7, 14}].
+Dieses plötzliche Auftreten kann zu unerwarteten Begegnungen mit Drohnen führen, die sich während des Einsatzes in den betroffenen Gebieten aufhalten. Dadurch entsteht ein Kollisionsrisiko.
+Zur Risikominimierung sollen die \ac{AL} automatisch erkannt und angezeigt werden, sodass Personen die Drohnen steuern Außenstarts rechtzeitig einschätzen und somit ihre Flugplanung entsprechend anpassen können.
+
+\section{Ziel der Arbeit}
+\label{se:goal}
+Das Ziel dieser Arbeit ist es, eine bereits bestehende Detektion von Außenlandungen zu optimieren. Hierfür werden die Trajektionsdaten mit besonderem Fokus auf Koordinaten, Höhe und Geschwindigkeit verwendet. Da die bisherige Detektion ausschließlich auf Geschwindigkeit und Höhe beruht, sollen weitere Aspekte, insbesondere die Mustererkennung der Koordinaten, untersucht werden um eine ganzheitliche Analyse des Flugpfades zu erstellen. Die bereits bestehende Sammlung von Testdaten soll weiterhin, anhand realer Flugdaten mit einer methodisch nachvollziehbaren Kategorisierung, erweitert werden. Als Richtwert für die erzielte Detektionsrate wird eine Verbesserung von mindestens 5\% angestrebt. Hierbei sollen mehrere Ansätze kombiniert werden, unter anderem der [\hyperref[su:d1]{\ac{D1}}] oder [\hyperref[su:cpa]{Change Point Analysis}]. Ein besonderer Schwerpunkt liegt auf der Anpassbarkeit des Algorithmus. Weiterhin soll die Anzahl bisher erkannten \acl{AL} und \acl{KAL} möglichst konstant bleiben. 
+Daraus ergibt sich folgende Forschungsfrage: \blockquote{Kann der bestehende Algorithmus, durch die zusätzliche Betrachtung von Mustern in den Koordinaten optimiert werden, sodass die Erkennungsgenauigkeit für \acl{AL} signifikant erhöht wird?}
+
+\section{Forschungsstand} %
+\label{se:related}
+Während der Literaturrecherche wird deutlich, dass nur begrenzt wissenschaftliche Literatur zu diesem spezifischen Thema vorliegt. Aufgrund der begrenzten Verfügbarkeit von Literatur werden die Teilaspekte separat untersucht.
+Eine Recherche auf Google Scholar nach den Schlagwörtern \enquote{Trajektorienanalyse} oder \enquote{Mustererkennung} ergab nur wenige praxistaugliche Ansätze bei begrenztem Datenumfang.
+Entdeckte Algorithmen waren unter anderem \hyperref[su:dtw]{Dynamic Time Warping}\cite{senin2008dynamic}, \hyperref[su:d1]{\ac{D1}}\cite{wobbrockSIGCHIGesturesLibraries2007} oder \hyperref[su:cpa]{Change Point Analysis}\cite{taylorChangePointAnalysisPowerful}.
+Für \acl{AL} von Drehflüglern ließ sich keine Quelle identifizieren, die deren Funktionsweise oder Abläufe beschreibt. Ebenso sind konkrete Daten oder Zahlen zu Außenlandungen nicht öffentlich zugänglich. Eine Abfrage bei Luftfahrtbehörden blieb ohne Ergebnis, da selbst die relevanten Behörden aufgrund von mangelnder Eigenrelevanz nur wenig Überblick über bereits erfolgte \acl{AL} haben. Zur Ergänzung der fehlenden Sekundärquellen wird im Laufe dieser Arbeit ein Experteninterview durchgeführt [\hyperref[ap:interview]{Anhang 1}].
+
+\section{Abgrenzung}
+\label{se:diff}
+In dieser Arbeit wird kein vollständig neuer Algorithmus entwickelt, sondern auf einem bereits bestehenden Ansatz aufgebaut. Die Implementierung in \enquote{TraX} wurde bereits realisiert. Der Schwerpunkt dieser Arbeit liegt auf dem Vergleich unterschiedlicher algorithmischer Ansätze. 
+Auf den Einsatz von Maschinellem Lernen, wird aus verschiedenen, in Kapitel [\hyperref[su:ml]{Machine Learning}] erläuterten Gründen verzichtet.
+Die implementierten Ansätze sollen zukünftig durch Verfahren des Maschinellen Lernens erweiterbar und optimierbar sein. Daher wird der Quellcode modular gestaltet sein.
+
+Die vollständige Detektion von \ac{AL} besitzt hierbei eine höhere Relevanz, als die Erkennung von \ac{KAL}, da Letztere durch das erneute Empfangen eines Signals des Drehflüglers sofort korrigiert werden kann. Eine nicht erkannte \ac{AL} wird verworfen und kann nachträglich nicht mehr identifiziert werden.
+
+
+\section{Aufbau der Arbeit} 
+Diese Arbeit beginnt mir einer Einführung in die Thematik. Dann werden die theoretischen Grundlagen dargestellt. Im dritten Kapitel werden die praktischen Grundlagen sowie die Erstellung der Datengrundlage erläutert.
+Dabei liegt der Schwerpunkt auf der Sammlung und Kategorisierung der Daten. Anschließend werden die ausgewählten Algorithmen betrachtet und hinsichtlich ihrer Eignung für die weitere Nutzung bewertet.
+Darauf folgt die Beschreibung der eigentlichen Algorithmenfindung, sowie eine Analyse der erzielten Ergebnisse. Die unterschiedlichen Faktoren, welche zur Verbesserung oder Verschlechterung führen, werden untersucht.
+Abschließend Erfolg eine kurze Bewertung der Ergebnisse sowie noch ein Ausblick, in dem mögliche zukünftige Vorgehensweisen beschrieben wird.

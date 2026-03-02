@@ -1,0 +1,16 @@
+%*******************************************************
+% Abstract in English
+%*******************************************************
+\pdfbookmark[0]{Abstract}{Abstract}
+\begin{otherlanguage}{american}
+	\chapter*{Abstract}
+	Drones are being used by an increasing number of people [TODO source]. However, the more expensive a drone is, or the more important its mission, the greater the desire to ensure a successful landing.
+    In the airspace visualization system "TraX" developed by Droniq, drone pilots can only see rotorcraft currently in flight. Landed rotorcraft therefore pose a potential safety risk. If they are not located in a designated landing area, a drone pilot cannot foresee when or where the rotorcraft might take off again, which can lead to collisions.
+    Detecting such landings aims to prevent these types of collisions.
+    The first prototype already existed and achieved an accuracy of 69\% in detecting actual landings (AL) and 79\% in detecting non-landings (KAL), resulting in an overall accuracy of 76\% [cite{wenzelHausarbeit}].
+    Since these results were not sufficient for live implementation, the algorithm was expanded with pattern recognition, change point analysis, and the inclusion of additional metadata. Furthermore, the influence of various parameters was weighted according to their relevance.
+    New datasets were created, on which the old algorithm achieved only 68\% accuracy.
+    First, general fundamentals as well as the algorithms considered and the reasons for their selection are described. This is followed by the categorization of the new data, along with the implementation and adjustment of the algorithm.
+    With the new version, optimal detection rates of 91\% for KAL and xx\% for AL in the new data were achieved. The overall accuracy is 76\%.
+    This demonstrates not only a more comprehensive data foundation but also a clear improvement of the algorithm. Through the adjustment of accuracy metrics, corresponding evaluation goals can be adapted accordingly.
+\end{otherlanguage}

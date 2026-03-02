@@ -1,0 +1,162 @@
+\chapter{Praktische Grundlagen}
+\label{ch:concepts}
+%kurze zusammenfassung; warum gibt es dieser kapitel; was will ich erreichen?
+In diesem Kapitel werden die Vorraussetzungen für die weitere Umsetzung geschaffen. Es wird zunächst auf den vorhanden Fortschritt zu Beginn dieser Arbeit eingegangen, darauf hin wird eine realistische Datengrundlage geschaffen. Zuletzt werden die verschiedenen Algorithmen erklärt welche zur Auswahl kamen.
+
+\section{Projektgrundlage}%TODO: stickpunkte, ausformulieren -> 1. oder 3. kapitel; nicht hier "3.1 Ausgangslage"
+%was hat wenzel bisher gemacht
+Grundlage dieses Projekts war ein vorausgehendes Projekt \cite{wenzelHausarbeit} welches ebenso die Detektion von \ac{AL} untersucht hat, jedoch mit einem Fokus auf eindimensionale Aspekte der Trajektorien. 
+Im Rahmen dessen wurde ebenso das gesamte Framework aufgesetzt mit welchem die Detektion bereits in Trax implementiert wurde.  Es wird automatisch erkannt, wenn ein Drehflügler eine Minute lang keine Updates mehr sendet und somit wird die \acl{AL}serkennung gestartet. Wird der Drehflüger als \ac{AL} erkannt wird dieser so abgespeichert und auf der Karte ausgegraut angezeigt. Wird er hingegen als \ac{KAL} erkannt, werden die Daten zu diesem Flug aus dem Zwischenspeicher entfernt. 
+Empfängt man nun erneut ein Signal von einem als \ac{AL} erkannten Drehflügler wird dieser erneut als regulärer Flug angezeigt.
+\newline
+
+Alle Flüge welche laut der Emitterkategorie kein Drehflügler sind werden nicht betrachtet. Außerdem werden auch jeweils nur die letzten 120 Nachrichten betrachtet. Hat ein Flug weniger als 15 Nachrichten wird die Erkennung direkt verworfen, da man keine begründete, realistische Aussage treffen kann.  %wird die nachricht hier gelöscht? ist das sinnvoll??
+Es wurde mithilfe von KD-Bäumen der nächste Nachbar ermittelt um Helipads in der Nähe der Landung zu ermitteln. Dadurch können \ac{AL} sofort von regulären Landungen unterschieden werden.  Diese Distanz liegt bei 4.5km, da man bei unmittelbarer Nähe immer ein Helipad bevorzugen würde \cite{wenzelHausarbeit}[\hyperref[ap:interview]{Anhang 1}].
+\newline
+
+Auch ein Datenset aus 43 \ac{AL} sowie 78 \ac{KAL} ist bereits vorhanden.  Bei diesen Daten fehlen jedoch einige Metadaten welche nicht verwendet werden. Da die Einheit Höhenwerte von der verwendeten Transponderart abhängt und diese variieren kann, wird zu Beginn die am meisten vorkommende Höhenart bestimmt und für den gesamten Flug nur diese Höhenart verwendet. 
+
+Auch die Erkennung selbst hatte bereits eine Genauigkeit von XX\% [TODO REFERENCE wenzel]. Hierfür wurden verschiedene Methoden getestet welche sich vorallem auf die Eigenschaften Geschwindigkeit sowie Höhe beziehen.
+
+Es wurde ein (gleitender) Mittelwert berechnet, die Daten wurden geglättet und Höhenunterschiede und Sinkraten wurden auch berechnet.  Ein Flug wird als \ac{AL}  erkannt wenn 3 von 4 Kriterien erfüllt werden. Das erste Kriterium ist eine letzte Geschwindigkeit unter 38 km/h. Das zweite Kriterium ist eine Geschwindigkeitsdifferenz von 2km/h oder kleiner in dem gesamten Flugabschnitt. Das dritte Kriterium ist eine Höhendifferenz von -15 Metern und das letzte Kriterium ist eine prozentuale Steigung von weniger als 20km/h.
+Diese wurden auch in einem gemeinsamem Algorithmus implementiert.
+
+
+
+
+
+
+Weitere Ideen die aus der Arbeit herausgingen waren eine Trendanalyse beziehungsweise eine Erkennung von Kreismustern mithilfe des RANSAC-Algorithmus wurden in den Raum geworfen.
+Zudem sollen noch Orte gespeichert werden an welchen bereits in der Vergangenheit \ac{AL}  stattgefunden haben oder an welchen die Sensorabdeckung erfahrungsgemäß eher gering ist.  Somit kann man Regelmäßigkeiten direkt erkennen und den Algorithmus effizient verstärken \cite{wenzelHausarbeit}.
+
+%neues Kapitel/einleitung für das nächste?
+Hierbei wurden Informationen wie die Koordinaten nicht verwendet. Auch Squawk-Codes oder weitere Metadaten wurden noch nicht in Betracht gezogen.  Da diese in der bisherigen Datengrundlage nicht vollständig vorhanden waren wurden neue Daten erfasst und kategorisiert. 
+
+Da bei \ac{AL} die Kreismuster auch teilweise aus mehr als 120 Nachrichten bestehen werden jetzt die letzten 150 Nachrichten betrachtet. Verwendet man noch mehr Nachrichten werden die Ergebnisse jedoch verfälscht, da teilweise mehrere Landungen in diesen Abschnitten enthalten sein könnten.
+
+
+\section{Datengrundlage}
+%Welche Daten brauche ich in welcher Form? und warum
+\label{se:data}
+Es gibt bisher niemanden, der Daten zu \ac{AL} sammelt, da die meisten \ac{AL} während Rettungseinsätzen stattfinden und diese nicht so genau dokumentiert werden. Daher besteht das Problem, von keinen kategorisierten Daten, jedoch gibt es grundsätzlich Daten zu dem Verkehr im Deutschen Luftraum. Daher müssen diese per Hand kategorisiert werden.
+Da die Daten aus der Version von \cite{wenzelHausarbeit} nicht vollständig nachvollzogen sowie begründet werden können und die Anzahl dieser auch begrenzt ist, wurde im Rahmen dieser Arbeit ein neuer Datensatz kategorisiert. 
+Die Daten beruhen auf Aufzeichnungen des Luftverkehrs von dem ersten November 2025. Live-Daten sinvoll weil unregelmäßig oder lückenhaft sein können und dadurch nicht realistisch imitiert werden können.
+Um diese Daten besser einordnen zu können wurde ein Interview mit einem Bundespolizisten [\hyperref[ap:interview]{Anhang 1}] durchgeführt.
+
+Aus diesem Gespräch ging ebenso heraus - dass in der Nacht ohnehin nur wenige Rettungseinsätze stattfinden, da diese oft durch eine erhöhte Dauer sowie Risiko, im Vergleich zu herkömmlichen Rettungswägen, einhergehen.
+
+\subsection{Aufbau}
+\label{su:structure}
+Die Daten liegen in dem Droniq-Datenformat vor. Sie verfügen alle über einen \ac{UTI} einen eindeutigen Zeitstempel welcher zeigt von wann die datenpunkte sind und oder beim \ac{RUT} wann sie aufgezeichnet wurden.  Diese beiden formate liegen in sekunden vor.  \ac{NNS} /  \ac{RNS} dienen zur genaueren Zeitbestimmung werden für die Erkennung jedoch nicht verwendet.
+
+Außerdem hat jeder Datensatz eine eigene \ac{UID}.  Durch diese eindeutige Kennung kann man einzelne Flüge von einander unterscheiden.
+Die Datenquelle/Erfassungssystem ist ebenso als \ac{SRC} angegeben. Hier sind auch mehrere Quellen möglich.
+Die Koordinaten sind als \ac{LAT} und \ac{LON} also die geografische Breite und Länge angegeben. 
+\newline
+Da die Höhe in verschiedenen Formaten angegeben werden kann gibt es den Höhenbezug \ac{ATD} dieser kann die werte \ac{AGL},  \ac{MSL}, \ac{WGS}, \ac{TOP} \& \ac{SAP} annehmen. 
+\ac{AGL} gibt die Höhe über dem Boden an während \ac{MSL} die absolute Flughöhe über dem Meeresspiegel angiebt.  \ac{WGS} / \ac{TOP} / \ac{SAP} sind weitere mögliche Höhen- oder Positionsangaben.
+Da die Daten kein fest vorgeschriebenes Höhendatenformat haben sind die Höhendaten nicht vollständig. um diese Lücken auszugleichen wurden dieser mit dem Durchschnittswerten aufgefüllt
+Waren die Daten zu lückenhaft wurden entsprechende Werte einfach aus den anderen versucht zu erschließen. War dies nicht möglich wurden die Daten nicht verwendet.
+Es wurden keine Daten gelöscht, normalisiert oder durch weitere Datenverarbeitungsschritte manipuliert.
+sinken diese - egal in welchem formatv- stark ist eine außenlandung beispielsweise wahrscheinlich
+\newline
+Die Geschwindigkeit \ac{SPD} wird in Knoten angegeben. Die Ausrichtung durch das \ac{HDG} in Grad (0–360); also der Kurs, den das Fluggerät fliegt.
+Die Vertikalgeschwindigkeit \ac{VRT} gibt die Steig- oder Sinkrate in Fuß pro Minute bzw.  m/s an.
+
+
+Die \ac{CAT} Flugzeugkategorie wurde in unserem Fall bereits nach Hubschraubern gefiltert.
+\ac{FID} ist die Flugkennung oder Rufzeichen. An diesem kann man Rettungspiloten auch an der Kennung \endquote{\acs{CHX}} erkennen.
+\ac{SQK} - Squawk-Code, ein vierstelliger Transpondercode zur Flugsicherung. (Mode a)
+
+Ansonstern gibt es noch weitere Angaben wie \ac{TYP},  \ac{ICX},  \ac{FLX}, \ac{IMS} \& \ac{USN} welche im Rahmen dieser Arbeit außen vor gelassen wurden. 
+Außerdem ist ebenso das Datum angegeben, welches ebenso nur für die Übersicht eine Rolle spielt.
+
+\subsection{Kategorisierung}
+\label{su:categorie}
+Das nächste Ziel ist die Kategorisierung der Daten. Sie sollen nach ihren Eigenschaften sortiert und nach \ac{AL} und \ac{KAL} kategorisiert werden.
+Um die Daten korrekt kategorisieren zu können mussten diese erst mal vor gefiltert werden. 
+
+Der vorhandene Datensatz war bereits auf Drehflügler gefiltert. Auch Flüge außerhalb von Deutschland wurden direkt aussortiert, da sich der Algorithmus auf Deutschland fokussieren soll und Informationen zu den Nachbarländern ebenso nur begrenzt vorhanden sind. Nachtflüge werden ebenso direkt entfernt, da Rettungseinsätze möglichst nicht nachts stattfinden  [\hyperref[ap:interview]{Anhang 1}; Frage 21]. %Außerdem fliegen nachts auch erheblich weniger Drohnenpiloten, da man dort weniger sieht [TODO Heatmap] ??
+Auch Flüge über Gewässern und vor allem Meeren werden entfernt da es dort vermutlich mehrere Ausnahmen gibt.
+Zudem werden auch Flügen mit zu wenigen, also unter 20 Datenpunkten, aussortiert, da diese aufgrund ihrer Größe nur über eine begrenzte Menge an relevanten Informationen verfügen können.
+
+\newline
+
+Nun wird überprüft ob bereits ein Verdacht auf eine \ac{AL} besteht. Durch das Betrachten von sich wiederholenden Startpunkten oder entsprechenden \ac{CHX}-Callsigns auch die Betrachtung der Squawk-Codes, welche in \hyperref[ap:daten]{[Anlage 2]} analysiert wurden, können Vermutungen aufgestellt werden. 
+
+Hat man diese Vorauswahl getroffen kann man die Flüge einzeln betrachten.
+Auch der bisherige Flugverlauf kann auf eine Außenlandung aufmerksam machen. 
+Besondere Formen der Trajektorien sind unterscheidbar (siehe [\hyperref[ap:kepler]{Anhang 4}]). 
+Anhand der Trajektorien kann man auch oft einen Zweck des Fluges erkennen. 
+Der Flug aus \hyperref[fig:circle_false1]{Abbildung 7} besteht nur aus einem Oval, An- sowie Abflugort liegen vermutlich dicht beisammen.
+Flüge mit einer längeren Strecke wie \hyperref[fig:long]{Abbildung 8} könnten Transporte sein. Die Einsatzgebiete der \ac{CHX}-Stationen erstrecken sich maximal über 70km [\hyperref[ap:interview]{Anhang 1; Frage 9}], daher kann es auf jeden Fall kein medizinischer Notfall sein.
+\hyperref[fig:rundflug]{Abbildung 9} zeigt eine Art Rundflug. Die Trajektorien verlaufen ähnlich zu den Gewässern.
+In [\hyperref[ap:kepler]{Anhang 4}] befinden sich noch weitere Beispiele für Verdachte auf \ac{KAL}.
+
+Die bei Rettungseinsätzen am meisten vorkommenden Muster sind Dreiecke, bei welchen man vermutlich eine Route von einer \ac{CHX} Station über die jeweilige Unfallstelle in ein \ac{KKH} beobachten kann. Auch Hin- und Rückflüge zwischen zwei Punkten kamen vor. Außerdem gibt es oft Sternförmige Muster, welche verschiedene Orte abfliegen und regelmäßig zu den selben Orten zurückkehren, vermutlich sind die Kernpunkte ebenso \ac{CHX} Stationen oder \ac{KKH}. Außerdem sind die einzelnen Strecken möglichst kurz und direkt, da man in einer Notfallsituation jede Zeit sparen muss [\hyperref[ap:interview]{Anhang 1; Frage 15}]
+
+In \hyperref[fig:dreieck1]{Abbildung 1} erkennt man zum Beispielt dieses Dreieck zwischen \ac{CHX}-Station, Unfallort und \ac{KKH} sehr gut. Bei \hyperref[fig:dreieck3]{Abbildung 3} hingegen, sieht man, dass die Daten nicht durchgehend aktualisiert wurden. Das Dreieck erkennt man aber trotzdem gut genug um den Flug einzuordnen.
+Einige Rettungsflüge bestanden auch aus mehreren Segmenten, so kann man auch mehrere Dreiecke erkennen \hyperref[fig:dreieck2]{Abbildung 2}. Da nicht immer genau drei Punkte zu diesen Einsätzen gehören gibt es auch eher sternförmige Konstrukte wie in \hyperref[fig:star]{Abbildung 4}.
+
+Auch ein Blick auf eine zugehörige Satellitenkarte kann die manuelle Detektion erleichtern, da dort beliebte Außenlandungsorte wie Felder oder Parkplätze meist erkennbar sind.
+
+Wurde eins dieser Muster erkannt, welches auf eine \ac{AL} hindeutet werden weitere Eigenschaften des Flug genauer betrachtet. Gibt es einen signifikanten Höhenunterschied gegen Ende des Fluges ist eine Landung sehr wahrscheinlich.
+Auch Sichtkreise, welche meistens bei unbekannten oder unübersichtlichen Landeorten, geflogen werden, um sich einen besseren Überblick über den Platz zu machen [\hyperref[ap:interview]{Anhang 1}], weisen auf eine \ac{AL} hin.
+Somit bestehen die Testfälle aus Flügen die man nicht immer ausschließlich anhand der Höhe erkennen kann. 
+
+In \hyperref[fig:circle_time]{Abbildung 5} kann man den Landekreis gut erkennen. Wechselt man noch in die Höhendarstellung wie in \hyperref[fig:circle_height]{Abbildung 6} kann man diese Landung zuordnen. Ist in dem Umkreis von 4.5km um die Landung herum ein Helipad ist die Landung jedoch sehr unwahrscheinlich eine Außenlandung \hyperref[ap:interview]{Anhang 1; Frage 11}, \cite{wenzelHausarbeit}].
+
+Ist ein Flug als Landung kategorisiert wird jetzt nochmal überprüft ob sich in der Nähe des Landeortes ein Helipad befindet. Falls ja werden die jeweiligen Flüge als reguläre Landung gespeichert. Falls nicht hat man eine neue Außenlandung kategorisiert.
+
+Je nach Länge des Fluges werden auch teile abgeschnitten um nur den relevanten Teil zu verwenden. größere flüge werden grundsätzlich in kleinere bestandteile aufgeteilt, weil man im live verkehr auch eher kürzere nachrichten hat
+Um \ac{KAL} für den Datensatz zu sammeln wurden Flugverläufe betrachtet bei denen Lücken im Flugverlauf vorhanden waren. Bei anderen Flügen wurde ebenso das Ende ab einer zufälligen Stelle abgeschnitten. 
+
+\section{Algorithmen}
+\label{se:algorithm}
+Es werden einige Algorithmen bescgrieben die relevant für die Thematik sein könnten. Dann wird bewertet welche wirklich verwendet werden und warum die anderen aussortiert werden.
+
+\subsection{\acl{CPA}}
+\label{su:cpa}
+%grob funktionsweise erklären
+Die \ac{CPA} wird von Taylor in seiner Arbeit erklärt \cite{taylorChangePointAnalysisPowerful}. Sie Erkennt alle Änderungen in der Trajektorie und gibt diese zurück. 
+Zuerst wird gesamte Datenreihen an verschiedenen Punkten geteilt und jeweils der \ac{MSE} von beiden Seiten berechnet. Liegt die Summe der beiden \ac{MSE} unter einer bestimmten Grenze, in meinem Fall 80, ist es ein guter Punkt um die Datenmenge aufzuteilen. Bei den lokalen Minima der \ac{MSE} liegt jeweils ein Kandidat für einen \enquote{Change-Point} vor.
+Alle Kandidaten gehen durch die \enquote{Backward Elimination}. Hier wird jeweils der schlechteste Kandidat einzeln entfernt. Das Ganze wird von Vorne wiederholt bis man in einem optimalen Zustand angekommen ist.
+Truong führt zudem noch eine Penalty ein \cite{truongPenaltyLearningChangepoint2017}. Hier wird ein Schwellwert gesetzt, welcher die Anzahl der erkannten Change Points reduziert. 
+
+\subsection{\acl{D1}}
+\label{su:d1}
+Der \ac{D1} ist für Gestenerkennung auf Benutzeroberflächen bei denen man mit mehreren Fingern interagieren kann ausgelegt. Dadurch wurde er möglichst einfach und unaufwendig entwickelt. Außerdem ist er durch seine kurze Länge flexibel Einsetzbar. Ergebnisse sollen so schnell berechnet werden, dass ein Nutzer die Ladezeit nicht bemerkt, was in unserem Anwendungsfall ebenso relevant ist \cite{wobbrockSIGCHIGesturesLibraries2007}.
+Die Datenfolge wird rotiert und skaliert und mit einem Template verglichen.
+
+\subsection{Dynamic Time Warping}
+\label{su:dtw}
+Beim \ac{DTW} Algorithmus wird der Abstand zwischen mehreren zeitbasierten Datenfolgen berechnet. Er kommt vorallem aus der Spracherkennung wird allerdings mittlerweile in vielen Gebieten verwendet welche in dem Paper von Senin weiter aufgelistet werden \cite{senin2008dynamic}. Anhand dieser beiden Datenfolgen wird ein \enquote{Warping Path} berechnet, welcher die eine Zeitreihe an die andere angleicht. Hierfür wird zuerst eine Distanzmatrix \(D\) schrittweise berechnet: 
+\[ D(i,j) = dist(x_i,y_j) + \min\{D(i-1,j), D(i,j-1), D(i-1,j-1)\} \]
+Dies erzeugt den optimalen Warping Path via Rückverfolgung bestimmt. Damit die Zeitreihen es nicht zu stark verzerrt werden kann man auch limitierende Faktoren verwenden.
+
+\subsection{GRANDMA}
+\label{su:rub}
+\ac{GRANDMA} ist ebenso ein Werkzeug aus der Gestenerkennung. Es erkennt die Form ebenso durch Beispielfiguren jedoch etwas mathematischer. Es berechnet bei Veränderung die einzelnen Winkel an den jeweiligen Punkten \cite{rubine1991grandma}.
+
+\subsection{Machine Learning}
+\label{su:ml}
+Machine Learning basiert darauf, dass man anhand eines möglichst großen Datensatz ein Modell trainiert. Dieses Training kann unsupervised, semi-supervised oder supervised stattfinden \cite{berry2020supervised}\cite{reddy2018semi}.
+Supervised bedeutet, dass man seine gesamten Daten kategorisiert haben muss.
+Bei unsupervised Modellen wird nach Unterschieden gesucht, welche aber keine feste Kategorie haben. 
+Semi-supervised kombiniert beides optimal, erfordert aber iterative Pseudo-Labeling-Schleifen, was eher zeitintensiv und modellfest ist \cite{reddy2018semi}.
+
+\subsection{RANSAC}
+\label{su:ransac}
+Im \ac{RANSAC} Algorithmus \cite{derpanisOverviewRANSACAlgorithm} wird aus dem Datensatz die minimale Menge von Datenpunkten, anhand der Parameter des Modells, zufällig gewählt. Daraufhin wird das Modell nach diesen Parametern gelöst und geprüft wie viele weitere Punkte aus dem gesamten Datensatz weiterhin, mit Toleranz, in dieses Modell passen. Bei ausreichend vielen Datenpunkten im gelösten Modell wird dieses weiter optimiert und von Beginn an erneut iteriert, bis die gewünschte Anzahl an N Iterationen durchlaufen wurde oder die optimale Qualität des Modelles besteht.
+
+\subsection{Vergleich}
+Beim \ac{CPA} erzeugen \ac{KAL} meistens wesentlich mehr \enquote{Change Points} als bei \ac{AL}. Mit diesem Algorithmus kann man dadurch leider keine \ac{AL} erkennen, jedoch kann dieser Algorithmus sinnvoll sein um \ac{KAL} zu detektieren und die Anzahl der False Positives besser zu kontrollieren.
+
+Der \ac{D1} Algorithmus einfach umzusetzen und recht solide. Die Daten müssen nur entsprechend vorbereitet werden, da Figuren sonst nicht erkannt werden. Zudem können die zu erkennenden Formen flexibel angepasst werden.
+
+Für \ac{DTW} benötigt man zuverlässige Testdaten, welche in diesem Projekt nicht zuverlässig genug um anhand derer andere Daten zu erkennen. Da jeder Flug einzigartig ist erschwert das ebenso die Erkennung. 
+
+Da der relevante teil der Trajektionsdaten von Flugpfäden durchaus länger sind als Gesten auf einer Benutzeroberfläche kommt der \ac{GRANDMA} Algorithmus nicht in Frage. Außerdem sind Kreise durch die hohe Zahl an Winkeln eher aufwendig zu berechnen.
+
+ Da in diesem Projekt die Anzahl der kategorisierten Daten nicht allzu hoch ist und die Qualität der Kategorisierung ebenso nicht direkt bestimmt werden kann, fällt supervised learning schonmal weg. Da es auch reguläre Landungen gibt könnten die Ergebnisse bei unsupervised learning leicht verfälscht werden.
+ semi-supervised ist zu unperformank. weniger anpassbar und flexibel. keine sicherheit ob daten gut genug. garbage in garbage out

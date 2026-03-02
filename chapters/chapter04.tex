@@ -1,0 +1,128 @@
+\chapter{Umsetzung}
+In diesem Kapitel wird die Arbeit darauf eingehen wie und wieso der geschriebene Algorithmus \ac{AL} anhand Eigenschaften wie Höhe, Geschwindigkeit oder den Koordinaten erkannt werden kann. Danach wird die Zusammenstellung der ganzen Teil-Algorithmen, erklärt und begründet. 
+
+Nachdem ein eigener Datensatz von jeweils 51 \ac{AL}, \ac{KAL} und regulären Landungen erstellt und verwendet wurde, kam der alte Datzensatz auch erneut zum Vorschein, auch wenn die Entstehung dieser Daten nicht vollständig nachvollzogen werden kann, sind die Ergebnisse recht eindeutig.
+Am Ende wurde der Algorithmus dann also mit beiden Datensätzen getestet, da die Ergebnisse je nach Datensatz trotzdem teilweise unterschiedlich ausgefallen sind. 
+
+Jeder Datensatz wurde isoliert betrachtet. Start und Landepunkte oder erkennbare Muster wurden betrachtet. Wie in dem Interview [\hyperref[ap:interview]{Anhang 1; Frage 1}] beschrieben, erkennt man eine Route zwischen \ac{CHX} Station, Unfallort und \ac{KKH}. 
+
+
+\section{Ansatz}
+Bisher hatte der Algorithmus geprüft, ob 3/4 Eigenschaften erfüllt werden. Es wurde also statisch nach einzelnen Attributen geprüft und entschieden. 
+Der durch diese Arbeit entstehende Algorithmus soll die einzelnen Parameter nach ihrer Relevanz bewerten und gewichten. 
+
+Außerdem sollen auch die einfache Formenerkennung, wie den vermeintlichen Kreis bei einem Sichtkreis, implementiert und verwendet werden. Dies wird durch den \ac{D1} umgesetzt.
+
+Kreise, welche nicht gegen Ende, sondern im Laufe der Strecke, geflogen wurden, werden ignoriert, da die Anzahl der Datenpunkte ab einem Punkt zu groß und in der Speicherung ineffizient wird und man ohnehin oft nur über die letzten  Nachrichten eines Fluges verfügt.
+Dadurch wird nur eine bestimmte Menge der letzten Nachrichten verwendet.
+
+Die Regelmäßgkeit der Daten soll durch den \ac{CPA} erfasst werden um die Rate der als \al{AL} erkannten \al{KAL} zu senken, da ein \ac{KAL} unregelmäßiger verlaufen als \ac{AL}, da rettungsflüge oft möglichst wenig umwege fliegen.
+
+Außerdem sollen noch weitere einzelne Attribute mit aufgenommen werden.
+Hierfür wurden verschiendene Attribute durchprobiert und ergebnisse notiert werden
+es folgt eine überprüfung danach / regelmäßiger vergleich welche eigenschaften verwendbar sind, welche konstant oder bleiben komplett aus?
+
+Da die Anzahl der Daten nicht ausreicht um einen zeitlosen Algorithmus zu erschaffen ist es wichtig den Algorithmus möglichst variabel und anpassbar zu halten, damit mit der Algorithmus auch in Zukunft weiterhin verwendet werden kann.
+Es gibt eine Gewichtung von den verschiedenen Kriterien die überprüft werden. Ist die Höhe in \ac{AGL} oder die Geschwindigkeit auf Null, ist der Drehflügler unanzweifelbar zum stehen gekommen. Somit kann ein sehr Hoher Wert vergeben werden. Erkennt man einfach nur ein bestimmtes Callsign wird ein eher kleiner Wert vergeben.
+Auch je nach Genauigkeit der entsprechenden Algorithmen werden Werte vergeben.
+
+Diese Detektion lässt sich in die Kategorien Metadaten, Position und Höhe/Geschwindigkeit einteilen.
+alle dieser kategorien sollen in einer form gleichmäßig berücksichtigt und ausgewertet werden.
+
+Im Vorfeld werden die einzelnen Algorithmen aber auch einzeln gestet um die entsprechenden parameter zu finden
+auch die Strengheit des Algorithmus ist ein anpassbares Kriterium.
+
+\section{Annahmen}
+Lokale Besonderheiten wie zum Beispiel das Wetter und andere äußere Einflüsse oder konkrete Informationen über den Untergrund, werden aus Gründen der Einfachheit von diesem Algorithmus ignoriert. 
+Hat man Informationen zu diesen Faktoren könnte man die gesamte Gewichtung oder Funktionsweise des Algorithmus anpassen, da Beispielweise bei geringer Sicht, aus Gründen der Sicherheit andere Regeln herrschen [\hyperref[ap:interview]{Anhang 1, Frage 20}].
+
+Es wird zudem auch erwartet, dass die Daten in regelmäßigen Abständen gesendet werden. Je nach Transponderart ist dies jedoch nicht immer der Fall, wie man in \hyperref[ap:rundflug]{Abbildung 9}, \hyperref[ap:zivil]{Abbildung 13} oder \hyperref[ap:single]{Abbildung 14} sehen kann. Solche Muster im Flug erschweren die Detektion ebenso. Andererseits haben viele Drehflügler welchen der Tätigkeiten der Luftrettung nachkommen eine bessere Ausstattung als die meisten Hobbypiloten, da besseres Equipment erstmals gekauft werden muss. Das muss aber nicht immer so sein
+
+Ebenso wird die Korrektheit der Daten angenommen. Auch wenn Messungenauigkeiten oder Übertragungsfehler keine Seltenheit sind kann man diese nicht immer präzise bestimmen. Der Algorithmus geht trotzdem davon aus, dass das Luftfahrzeug an der gegebenen Stelle ist, da solche Schwankungen auch natürlich auftreten können und man die Daten nicht verfälschen will [\hyperref[ap:interview]{Anhang 1, Frage 25}].
+
+\section{Kriterien}
+Bevor irgendwelche spezifischen Kriterien angewendet werden können werden die Daten gefiltert. Dies passiert nach der selben Auswahl wie bei der \hyperref[su:category]{Kategorisierung} der Datenfindung. Sprich alle Flüge die Nachts, Übersee oder mit zu wenig Datenpunkten entdeckt werden werden direkt aus der Detektion entfernt.
+
+Die Kriterien und Funktionen aus der vorhergehenden Version hatten überwiegend eine hohe Genauigkeit, hatten allerdings stark unterschiedliche Qualitäten. Mischt man diese alle mit einem gleichen Anteil wird das Ergebnis unausgeglichen.
+Es sollen trotzdem weiterhin alle Werte verwendet werden.
+
+Da die Menge an \ac{SWK} recht groß ist wurden provisorisch nur die beiden größten Werte verwendet. Auch die Callsigns werden vorerst ausgelassen, sich die Ergebnisse vermutlich stark überschneiden. Dadurch, dass es mehr \ac{SWK} als Callsigns gibt ist dieser Wert genauer.
+
+Für die Mustererkennung soll \ac{D1} mit verschiedenen Templates verwendet werden. Außerdem wird noch eine eigene Implementierung einer Kreiserkennung verwendet.
+
+ Regelmäßigkeit der Daten scheint nach erstem Betrachten ebenso nach einem guten kriterium, jedoch haben nicht alle rettungseinsatzdrehflügler das selbe equipment zudem muss ein übertragungsfehler nicht zwingend von dem drehflügler ausgehen und dadurch nicht beeinflussbar.
+ die gleichmäßigkeit kann man allerdings super mit dem \ac{CPA} betrachten.
+ hier kann man entweder den positions richtungsvektor oder die höhe einsetzen um die gleichmäßigkeit zu betrachten.
+ Auch die Betrachtung der Heading wechsel kann eine auswirkung auf die detektion haben.
+
+Der Algorithmus ist in mehrere Kategorien geteilt. Die erste Kategorie umfasst die eindimensionalen Eigenschaften welche bereits in der vorhergehenden Version enthalten waren. Dazu gehören die letzte Geschwindigkeit, die Geschwindigkeitsdifferenz, die Höhendifferenz sowie die Sinkwahrscheinlichkeit.
+
+Die zweite Kategorie umfasst Daten welche sich nicht verändern wie \ac{SQK} oder Callsign. Eine Aufschlüsselung wie oft welche \ac{SQK} vertreten waren und wofür diese stehen findet sich in [\hyperref[ap:daten]{Anhang 2}].
+Die dritte Kategorie besteht aus der Mustererkennung, also in diesem Fall aus dem \ac{D1} sowie einer provisorischen Implementierung und die vierte und letzte Kategorie umschließt den gesamten Rest, also in diesem Fall Heading und die \ac{CPA}.
+
+\section{Probleme und weitere Ideen}
+Im Optimalfall hat man also eine Liste von allen \ac{CHX} Stationen und allen \ac{KKH}. Oder sogar eine Liste von vergangenen Orten an denen eine \ac{AL} durchgeführt wurde, sowie Gebiete mit einer geringen Funkabdeckung.
+Dies ist allerdings aus verschiedenen Gründen sehr unwahrscheinlich: Einerseits ist es recht aufwendig die Positionen für ehemalige \ac{AL} oder eine geringe Funkabdeckung zu pflegen, andererseits ändern sich diese Daten zu frequent um regelmäßig angepasst zu werden.
+Daten aller Helipads sind vorhanden und diesen einen festen Zweck zuzuordnen wäre dem Nutzen gegenüber ebenso zu aufwendig.
+
+
+"probleme"
+-> da die kategorisierung sowie aufteilung der daten per hand erfolgte sind vermutlich fehler unterlaufen; einige dieser wurden im laufe der arbeit gefunden und verbessert aber andere sind mit sicherheit immernoch unerkannt
+
+-> bei den daten der \ac{KAL} sind teilweise auch landungen dabei.
+
+
+\section{Implementierung}
+Bei der Landungsdetektion werden nur die letzten 150 Nachrichten eines Fluges verwendet, da meistens nicht immer der gesamte Flugverlauf vorliegt und Ergebnisse ansonsten auch verfälscht werden könnten.
+
+Bei dem \acl{D1} konnte die Implementierung zu einem großen Teil aus dem Paper \cite{wobbrockSIGCHIGesturesLibraries2007} übernommen werden. Diese wird für die jeweiligen Funktionen im Pseudocode angegeben. Für die Figuren, die erkannt werden sollen, wurde jeweils eine Vorlage erstellt. Es wurden Templates für die Formen Kreis, Dreieck und V erstellt. Dort werden diese Figuren geometrisch definiert. Möchte man eine weitere, noch unbekannte, Figur erkennen, reicht es einfach eine weitere Vorlage zu erstellen.
+
+Verwendet man mehrere verschiedene Vorlagen für eine Figur, ist dieser Algorithmus auch mindestens so genau wie ähnliche Algorithmen
+
+Zudem besteht jede Trajektorie aus einer Menge an Punkten. Damit die Erkennung zuverlässig funktioniert, müssen die Punkte außerdem gleichmäßig verteilt sein, da die Punkte einer Trajektorie durch unterschiedliche Geschwindigkeiten oder eine unregelmäßige Übertragung nicht immer in den gleichen Abständen zu einander sind. Dazu werden die Punkte so verteilt, dass der Abstand zu einander identisch ist. Die Anzahl N der Punkte ist vorher festgelegt. In dieser Arbeit entspricht N = 64. Ein kleiner Wert verringert die Genauigkeit während ein hoher Wert mehr Zeit und Leistung beansprucht.
+
+Anhand der entsprechenden Vorlage werden ebenso N Punkte erstellt. Der Vergleich selbst der beiden Objekte findet ohne höhere Mathematik statt. Die Trajektorien werden so transformiert, dass man diese mit der Vorlage vergleichen kann, daraufhin findet eine Rotation statt um die höchste Übereinstimmung zu erzeugen. Die durchschnittlichen Abstände von den entsprechenden Punkten wird berechnet und einheitlich ausgegeben, daran erkennt man, wie wahrscheinlich eine Trajektorie einer Figur ähnelt.
+Im ursprünglichen Algorithmus wird die Figur mit der höchsten Ähnlichkeit ausgegeben. In dieser Arbeit wird jeweils eine Hürde pro Figur abgefragt. Diese Hürde liegt meistens zwischen 40-60, da es immer eine geringe Abweichung zu der perfekten Figur gibt.
+
+Der Algorithmus kann Ovale nicht optimal erkennen. Durch die Rotation der Objekte geht ebenso die Orientierung verloren, was in unserem Anwendungsfall jedoch eher hilfreich ist.
+
+\ac{CPA} hat zwei anpassbare parameter: threshold und penality. es nimmt einen array mit eindiensionalen und sucht in diesem nach Ausreißern. diese entfernt er dann und sucht weiter. so findet er alle größeren veränderungen. der threshold bestimmt wie hoch die änderungen sein dürfen und die penalty bestimmt die toleranz. ist die penalty bei 0 wird sie nicht verwendet.
+bei einem threshold von 80 und einer penalty von 1 wurden die besten werte erreicht.
+Umso länger der einzelne Datensatz umso ausschlaggebender sind die Ergebnisse in der Umsetzung.
+Für die Umsetzung im Detektionsalgorithmus kamen der Richtungsvektor ausgehend von der Startpostion sowie die Höhe oder die Geschwindigkeit in Frage.
+Die einzige Verbesserung im Algorithmus wurde bei einer Abfrage von mehr als einem Ausreißer bei den Höhenwerten zustande.
+
+
+\subsection{Optimierung/Anpassung der Algorithmen}
+was ich teste:
+bei \ac{D1} : verschiedene "n" sowie genauigkeit
+
+anpassungsmöglichkeiten bei cpa?
+
+-
+
+score bei detection vergeben: zwischen 0 und 12 bei AL
+zwischen 0 und 15 bei kAL
+-> ausreißer genauer angeschaut
+probleme AL:
+	wenn zu viele/mehrere datentypen/sender
+	rapid heading
+
+
+
+\subsection{Auswertung}
+Zuerst habe ich die Einzelnen Algorithmen und Methoden einzeln getestet, hierbei habe ich auch die verschiednen Parameter variiert.Dann habe ich die jeweils besten Methoden mit den entsprechenden Parametern in den gesamten Algorithmus eingesetzt und diesen getestet. Auch hier habe ich verschiedene Gewichtungen ausprobiert.
+
+Auch wenn meine Tests nicht direkt  Hypothesentests sind, orientiert sich meine Bewertung an ihnen. Ich filtere nach false positives sowie false negatives und stelle ebenso eine vier Felder Tabelle auf [TODO QUELLE HYPOTESENTESTS].
+Großen Wert hatte dir Maximierung von True Positives und somit die Reduzierung von False Negatives, da diese unwiderruflich gelöscht werden und somit eine nachträgliche Korrektur ausschließen.
+False Positives werden sobald weitere Daten eintreten automatisch korrigiert, zu viele gelandete Drehflügler auf der Karte sorgen ebenso nicht für konkrete Probleme. Jedoch wurde auch darauf geachtet, dass dessen Anzahl nicht zu rapide ansteigt.  
+
+%wie wird bewertet? worauf achte ich?
+
+
+
+\subsection{einfluss auf ergebnisse}
+werte davor vs danach
+
+verbesserung? (erwartungen??) verschlechterung? was wieso?
+
